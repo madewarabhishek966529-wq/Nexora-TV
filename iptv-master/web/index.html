@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#080b14" />
+  <meta name="description" content="AstraPlay — a modern live TV experience powered by public IPTV playlists." />
+  <title>AstraPlay — Live beyond limits</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#home" aria-label="AstraPlay home"><span class="brand-mark"><i></i><i></i><i></i></span><span>astra<span class="brand-light">play</span></span></a>
+      <div class="side-label" data-i18n="discover">DISCOVER</div>
+      <nav class="nav-list">
+        <button class="nav-item active" data-view="home"><span class="nav-icon">⌂</span><span data-i18n="home">Home</span></button>
+        <button class="nav-item" data-view="live"><span class="nav-icon">◉</span><span data-i18n="liveTv">Live TV</span><span class="live-dot"></span></button>
+        <button class="nav-item" data-view="favorites"><span class="nav-icon">♡</span><span data-i18n="favorites">Favourites</span></button>
+      </nav>
+      <div class="side-label category-label" data-i18n="categories">CATEGORIES</div>
+      <nav class="nav-list category-nav">
+        <button class="nav-item" data-category="News"><span class="category-symbol news">▤</span><span data-i18n="news">News</span></button>
+        <button class="nav-item" data-category="Sports"><span class="category-symbol sports">◈</span><span data-i18n="sports">Sports</span></button>
+        <button class="nav-item" data-category="Movies"><span class="category-symbol movies">▣</span><span data-i18n="movies">Movies</span></button>
+        <button class="nav-item" data-category="Music"><span class="category-symbol music">♫</span><span data-i18n="music">Music</span></button>
+        <button class="nav-item" data-category="Kids"><span class="category-symbol kids">✦</span><span data-i18n="kids">Kids</span></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="source-card"><div class="source-icon">✧</div><div><strong data-i18n="openSource">Open source TV</strong><p data-i18n="sourceText">Streams from public playlists</p></div></div>
+        <div class="sidebar-foot">ASTRAPLAY <span>•</span> v1.0</div>
+      </div>
+    </aside>
+
+    <main class="main-content" id="home">
+      <header class="topbar">
+        <button class="mobile-menu" id="menuBtn" aria-label="Open menu">☰</button>
+        <div class="breadcrumb"><span data-i18n="yourSpace">Your space</span><b>/</b><strong id="currentSection">Discover</strong></div>
+        <div class="top-actions">
+          <label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Search channels..." data-i18n-placeholder="searchPlaceholder" /><kbd>/</kbd></label>
+          <button class="language-btn" id="languageBtn" title="Change language">EN <span>⌄</span></button>
+          <button class="avatar" title="AstraPlay">A</button>
+        </div>
+      </header>
+
+      <section class="hero" id="hero">
+        <div class="hero-content">
+          <div class="eyebrow"><span class="eyebrow-pulse"></span><span data-i18n="entertainment">YOUR WORLD OF ENTERTAINMENT</span></div>
+          <h1 data-i18n="heroTitle">Every moment.<br/><em>One universe.</em></h1>
+          <p data-i18n="heroText">Discover live channels from around the world. Your next favourite is just a click away.</p>
+          <div class="hero-actions"><button class="primary-btn" id="exploreBtn"><span>▶</span><span data-i18n="explore">Explore channels</span></button><button class="text-btn" id="loadPlaylistBtn"><span>＋</span><span data-i18n="addPlaylist">Add playlist URL</span></button></div>
+          <div class="hero-meta"><div class="meta-avatars"><i>◉</i><i>✦</i><i>◈</i></div><span data-i18n="globalLineup">A global lineup, always on</span></div>
+        </div>
+        <div class="hero-art" aria-hidden="true"><div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="orbit orbit-c"></div><div class="planet"><div class="planet-shine"></div><div class="planet-ring"></div></div><div class="floating-chip chip-live"><span></span> LIVE NOW</div><div class="floating-chip chip-hd">4K <small>ULTRA HD</small></div><div class="spark spark-one">✦</div><div class="spark spark-two">✧</div></div>
+        <div class="hero-index"><span>01</span><i></i><span>03</span></div>
+      </section>
+
+      <section class="stats-row" aria-label="Playlist stats"><div class="stat"><span class="stat-icon">◉</span><div><strong id="channelCount">—</strong><small data-i18n="channelsAvailable">CHANNELS AVAILABLE</small></div></div><div class="stat-divider"></div><div class="stat"><span class="stat-icon purple">◎</span><div><strong id="categoryCount">—</strong><small data-i18n="genres">GENRES</small></div></div><div class="stat-divider"></div><div class="stat"><span class="stat-icon green">↗</span><div><strong data-i18n="worldwide">Worldwide</strong><small data-i18n="fromEverywhere">STREAMS FROM EVERYWHERE</small></div></div><div class="stats-note"><span class="live-dot"></span><span data-i18n="playlistStatus">Playlist connection ready</span></div></section>
+
+      <section class="channels-section" id="channelsSection">
+        <div class="section-heading"><div><div class="section-kicker" data-i18n="handpicked">TUNE INTO SOMETHING GOOD</div><h2 id="sectionTitle" data-i18n="trending">Trending channels <span>✳</span></h2></div><div class="section-controls"><button class="filter-btn active" data-filter="all" data-i18n="all">All</button><button class="filter-btn" data-filter="HD">HD</button><button class="filter-btn" data-filter="4K">4K</button><button class="view-all" id="viewAllBtn" data-i18n="viewAll">View all ↗</button></div></div>
+        <div class="channel-grid" id="channelGrid"><div class="loading-card"><div class="loader"></div><span data-i18n="loading">Loading your channels...</span></div></div>
+        <div class="empty-state" id="emptyState" hidden><div>⌕</div><h3 data-i18n="nothingFound">Nothing on this frequency</h3><p data-i18n="trySearch">Try another search or load a different playlist.</p></div>
+      </section>
+      <footer class="footer"><span>© 2026 ASTRAPLAY</span><span data-i18n="footerNote">Made for the love of live television.</span><a href="https://github.com/iptv-org/iptv" target="_blank" rel="noreferrer">Powered by public IPTV playlists ↗</a></footer>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+  <dialog class="player-dialog" id="playerDialog"><div class="player-top"><div><span class="player-live-dot"></span><span id="playerCategory">LIVE CHANNEL</span></div><button class="close-btn" id="closePlayer" aria-label="Close player">×</button></div><div class="video-wrap"><video id="videoPlayer" controls autoplay playsinline></video><div class="video-placeholder" id="videoPlaceholder"><div class="video-play">▶</div><span data-i18n="connecting">Connecting to stream...</span></div></div><div class="player-info"><div><h2 id="playerTitle">Channel name</h2><p id="playerMeta">Live television</p></div><button class="player-fav" id="playerFav">♡ Save</button></div></dialog>
+  <dialog class="playlist-dialog" id="playlistDialog"><form method="dialog" id="playlistForm"><button class="close-btn dialog-close" value="cancel">×</button><div class="section-kicker">PERSONALISE YOUR LINEUP</div><h2 data-i18n="addYourPlaylist">Add your playlist</h2><p data-i18n="playlistHelp">Paste a public M3U or M3U8 playlist URL to load your own channels.</p><label class="url-label" for="playlistUrl" data-i18n="playlistUrl">PLAYLIST URL</label><input id="playlistUrl" type="url" placeholder="https://example.com/playlist.m3u" required/><div class="dialog-actions"><button class="text-btn" value="cancel" data-i18n="cancel">Cancel</button><button class="primary-btn" id="connectPlaylist" value="default" data-i18n="connect">Connect playlist</button></div></form></dialog>
+  <script src="./app.js"></script>
+</body>
+</html>
