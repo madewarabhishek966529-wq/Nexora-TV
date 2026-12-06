@@ -1,0 +1,16 @@
+[
+ {
+  "channel": "AlphaNews.us",
+  "feed": "SD",
+  "sources": [
+   {
+    "url": "https://epg.example/a.xml",
+    "format": "XML"
+   },
+   {
+    "url": "https://epg.example/a.xml.gz",
+    "format": "GZIP"
+   }
+  ]
+ }
+]

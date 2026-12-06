@@ -1,0 +1,5 @@
+#EXTM3U
+#EXTINF:-1 tvg-id="BetaMovies.gb@SD",Beta Movies (720p)
+https://b.example/gb.m3u8
+#EXTINF:-1 tvg-id="Gamma.in",Gamma
+https://g.example/in.m3u8?b=2&a=1&utm_source=x

@@ -1,0 +1,22 @@
+[
+ {
+  "channel": "AlphaNews.us",
+  "feed": null,
+  "width": 512,
+  "height": 512,
+  "format": "PNG",
+  "url": "https://img.example/alpha.png",
+  "in_use": true,
+  "tags": []
+ },
+ {
+  "channel": "AlphaNews.us",
+  "feed": null,
+  "width": 100,
+  "height": 100,
+  "format": "SVG",
+  "url": "https://img.example/alpha.svg",
+  "in_use": true,
+  "tags": []
+ }
+]

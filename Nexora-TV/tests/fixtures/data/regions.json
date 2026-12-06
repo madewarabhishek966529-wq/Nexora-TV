@@ -1,0 +1,16 @@
+[
+ {
+  "code": "NAM",
+  "name": "Northern America",
+  "countries": [
+   "US"
+  ]
+ },
+ {
+  "code": "EUR",
+  "name": "Europe",
+  "countries": [
+   "GB"
+  ]
+ }
+]

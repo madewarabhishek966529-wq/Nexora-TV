@@ -1,0 +1,14 @@
+[
+ {
+  "id": "news",
+  "name": "News"
+ },
+ {
+  "id": "movies",
+  "name": "Movies"
+ },
+ {
+  "id": "xxx",
+  "name": "XXX"
+ }
+]

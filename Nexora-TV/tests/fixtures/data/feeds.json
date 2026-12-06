@@ -1,0 +1,87 @@
+[
+ {
+  "channel": "AlphaNews.us",
+  "id": "SD",
+  "name": "SD",
+  "is_main": true,
+  "broadcast_area": [
+   "c/US"
+  ],
+  "languages": [
+   "eng"
+  ]
+ },
+ {
+  "channel": "AlphaNews.us",
+  "id": "LA",
+  "name": "Los Angeles",
+  "is_main": false,
+  "broadcast_area": [
+   "ct/USLAX"
+  ],
+  "languages": [
+   "eng"
+  ]
+ },
+ {
+  "channel": "BetaMovies.us",
+  "id": "SD",
+  "name": "SD",
+  "is_main": true,
+  "broadcast_area": [
+   "c/US"
+  ],
+  "languages": [
+   "eng"
+  ]
+ },
+ {
+  "channel": "BetaMovies.gb",
+  "id": "SD",
+  "name": "SD",
+  "is_main": true,
+  "broadcast_area": [
+   "c/GB",
+   "c/US"
+  ],
+  "languages": [
+   "eng"
+  ]
+ },
+ {
+  "channel": "Spicy.us",
+  "id": "SD",
+  "name": "SD",
+  "is_main": true,
+  "broadcast_area": [
+   "c/US"
+  ],
+  "languages": [
+   "eng"
+  ]
+ },
+ {
+  "channel": "Gamma.in",
+  "id": "SD",
+  "name": "SD",
+  "is_main": true,
+  "broadcast_area": [
+   "c/IN"
+  ],
+  "languages": [
+   "hin"
+  ]
+ },
+ {
+  "channel": "Blocked.us",
+  "id": "SD",
+  "name": "SD",
+  "is_main": true,
+  "broadcast_area": [
+   "c/US"
+  ],
+  "languages": [
+   "eng"
+  ]
+ }
+]

@@ -1,0 +1,17 @@
+#EXTM3U
+#EXTINF:-1 tvg-id="AlphaNews.us@SD",Alpha News (720p)
+https://a.example/hd.m3u8
+#EXTINF:-1 tvg-id="AlphaNews.us@SD",Alpha News (360p) [Geo-blocked]
+https://a.example/low.m3u8
+#EXTINF:-1 tvg-id="AlphaNews.us@LA",Alpha News Los Angeles (1080p)
+https://a.example/la.m3u8
+#EXTINF:-1 tvg-id="BetaMovies.us@SD",Beta Movies (480p)
+https://b.example/us.m3u8
+#EXTINF:-1 tvg-id="Spicy.us@SD",Spicy (480p)
+https://s.example/x.m3u8
+#EXTINF:-1 tvg-id="Blocked.us@SD",Blocked
+https://blocked.example/x.m3u8
+#EXTINF:-1 tvg-id="Nope.us",Unknown
+#EXTVLCOPT:http-referrer=http://ref.example/
+#EXTVLCOPT:http-user-agent=Mozilla/5.0
+https://nope.example/x.m3u8

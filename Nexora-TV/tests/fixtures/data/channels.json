@@ -1,0 +1,52 @@
+[
+ {
+  "id": "AlphaNews.us",
+  "name": "Alpha News",
+  "country": "US",
+  "categories": [
+   "news"
+  ],
+  "is_nsfw": false
+ },
+ {
+  "id": "BetaMovies.us",
+  "name": "Beta Movies",
+  "country": "US",
+  "categories": [
+   "movies"
+  ],
+  "is_nsfw": false
+ },
+ {
+  "id": "BetaMovies.gb",
+  "name": "Beta Movies",
+  "country": "GB",
+  "categories": [
+   "movies"
+  ],
+  "is_nsfw": false
+ },
+ {
+  "id": "Spicy.us",
+  "name": "Spicy",
+  "country": "US",
+  "categories": [
+   "xxx"
+  ],
+  "is_nsfw": true
+ },
+ {
+  "id": "Gamma.in",
+  "name": "Gamma",
+  "country": "IN",
+  "categories": [],
+  "is_nsfw": false
+ },
+ {
+  "id": "Blocked.us",
+  "name": "Blocked",
+  "country": "US",
+  "categories": [],
+  "is_nsfw": false
+ }
+]

@@ -1,0 +1,26 @@
+[
+ {
+  "code": "US",
+  "name": "United States",
+  "flag": "🇺🇸",
+  "languages": [
+   "eng"
+  ]
+ },
+ {
+  "code": "GB",
+  "name": "United Kingdom",
+  "flag": "🇬🇧",
+  "languages": [
+   "eng"
+  ]
+ },
+ {
+  "code": "IN",
+  "name": "India",
+  "flag": "🇮🇳",
+  "languages": [
+   "hin"
+  ]
+ }
+]
