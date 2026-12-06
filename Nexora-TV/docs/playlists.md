@@ -1,51 +1,56 @@
 # Playlists
 
-The repository uses two types of playlists: internal and public.
+Zapline uses two kinds of playlists: **internal** and **public**.
 
 ## Internal
 
-These playlists are located in the [streams/](../streams) folder and contain all links currently available in the repository.
+Located in [`streams/`](../streams). They hold every link currently known, grouped by country and by the service that
+broadcasts it - purely for the convenience of moderating links.
 
-The links in these playlists are grouped by country and by the service from which the stream is broadcast. They are arranged this way solely for the convenience of moderating links.
+In its simplest form:
 
-In its simplest form, an internal playlist looks like this:
-
-```
+```m3u
 #EXTM3U
 #EXTINF:-1 tvg-id="ExampleTV.us@SD",Example TV (720p)
 https://example.com/playlist.m3u8
 ```
 
-If there is a guide for one of the channels in the playlist in our [EPG](https://github.com/iptv-org/epg/blob/master/GUIDES.md) repository, the header will also include a link to it:
+If a channel has a program guide in the database, the header also carries it:
 
-```
+```m3u
 #EXTM3U x-tvg-url="https://example.com/guide.xml"
 ```
 
-Since these playlists are processed primarily using scripts, we need to follow a few rules when editing them:
+Because scripts process these files, a few rules apply:
 
-- All files must have the `.m3u` extension
-- The playlist must begin with the header `#EXTM3U`
-- Each link must comply with the [Stream Description Scheme](./stream-description-scheme.md)
-- Lines must end with [CRLF](https://developer.mozilla.org/en-US/docs/Glossary/CRLF)
-- The file encoding must be UTF-8 without BOM
+- every file has the `.m3u` extension;
+- the playlist begins with `#EXTM3U`;
+- each link follows the [Stream Description Scheme](./stream-description-scheme.md);
+- lines end with [CRLF](https://developer.mozilla.org/en-US/docs/Glossary/CRLF);
+- the encoding is UTF-8 **without** BOM.
+
+`zapline playlist lint` and `zapline playlist validate` enforce most of these rules.
 
 ## Public
 
-Unlike internal playlists, these playlists are created specifically for regular users.
+Generated for end users by `zapline playlist generate` into `dist/`. Links are organised only by the channel's description in
+the database: a channel whose broadcast area is `c/IT` lands in `countries/it.m3u`.
 
-They are generated automatically using the [playlist:generate](./scripts.md#playlistgenerate) script every day at 00:00 UTC and then placed in a separate branch of [gh-pages](https://github.com/iptv-org/iptv/tree/gh-pages).
+Unlike internal playlists, public playlists contain only the **best** link per channel/feed (by quality and labels); the
+exception is `raw/`. If the link has a valid [stream ID](./stream-id.md), the logo, category, country and language are added:
 
-The links in these playlists are organized solely based on the channel's description in our [database](https://github.com/iptv-org/database). For example, if a channel's broadcast area is listed as `c/IT`, the link to its stream will automatically be placed in the `countries/it.m3u` file.
-
-Another difference from internal playlists is that public playlists include only the best available option for each channel, based on stream quality and labels. The exception is playlists in the `raw/` folder.
-
-Additionally, if the link includes a valid [stream ID](./stream-id.md), the channel logo, category, broadcast country and language will be added to the description. For example:
-
-```
+```m3u
 #EXTM3U x-tvg-url="https://example.com/guide.xml"
 #EXTINF:-1 tvg-id="ExampleTV.us@SD" tvg-logo="https://example.com/logo.png" group-title="Movies",Example TV (720p)
 https://example.com/playlist.m3u8
 ```
 
-A complete list of public playlists can always be found in [PLAYLISTS.md](../PLAYLISTS.md).
+| Family | Path | Grouping |
+| ------ | ---- | -------- |
+| Everything | `index.m3u` | `group-title` = categories |
+| By category | `index.category.m3u`, `categories/<id>.m3u` | category |
+| By language | `index.language.m3u`, `languages/<code>.m3u` | language |
+| By country | `index.country.m3u`, `countries/<cc>.m3u` (+ `int`, `undefined`) | broadcast country |
+| By subdivision / city / region | `subdivisions/`, `cities/`, `regions/` | broadcast area |
+| By source | `sources/<file>.m3u` | internal file |
+| Raw | `raw/<file>.m3u` | internal file, unfiltered |

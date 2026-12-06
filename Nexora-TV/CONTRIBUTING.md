@@ -1,80 +1,74 @@
 # Contributing Guide
 
 - [Introduction](#introduction)
-- [How to?](#how-to)
-- [Project Structure](#project-structure)
+- [How to…?](#how-to)
+- [Project structure](#project-structure)
+- [Code contributions](#code-contributions)
 
 ## Introduction
 
-**iptv-org** is more than just a repository for sharing links to live streams. After years of commitment and moderation practices, it has evolved into a knowledge base for [channels](https://github.com/iptv-org/database), [streams](https://github.com/iptv-org/iptv), and [program guides](https://github.com/iptv-org/epg). To keep all this data organized, we must follow strict structural requirements and set certain standards for participants.
+Zapline is more than a list of links: it is a small knowledge base of channels, streams and program guides. To keep the data
+organised we follow strict structural rules and ask contributors to run the checks below before submitting.
 
-## How to?
+## How to…?
 
-### How to add a new stream link to a playlist?
+### Add a new stream link
 
-You have several options:
+1. Open a request using the *Add stream* issue form; once approved, `zapline playlist update` adds it on the next run, **or**
+2. edit the right file in `streams/` and open a pull request (see [Playlists](docs/playlists.md)).
 
-1. Create a new request using this [form](https://github.com/iptv-org/iptv/issues/new?assignees=&labels=streams:add&projects=&template=1_streams_add.yml&title=Add%3A+) and, if approved, the link will automatically be added to the playlist on the next update.
-2. Add the link to the playlist directly using a [pull request](https://github.com/iptv-org/iptv/pulls). See [Playlists](./docs/playlists.md).
+Before posting, make sure that:
 
-Regardless of which option you choose, please perform the following checks before posting your request:
+- the [stream ID](docs/stream-id.md) is valid;
+- the channel is not on the blocklist;
+- the link is not already in the playlists (`grep -r "the-url" streams/`);
+- the link is stable and works ([Stream testing](docs/stream-testing.md));
+- the link is not [geo-blocked](docs/geo-blocking.md) - or, if it is, the request says so;
+- the link is not an [Xtream Codes](docs/xtream-codes.md) server ([why?](FAQ.md#why-dont-you-accept-links-to-xtream-codes-servers));
+- the link is not [tokenized](docs/tokenized-links.md);
+- the link goes straight to the broadcast, without unnecessary redirects.
 
-- Make sure you are using a valid [stream ID](./docs/stream-id.md).
-- Make sure the channel is not on our blocklist. The easiest way to do this is through [iptv-org.github.io](https://iptv-org.github.io/).
-- Make sure the link is not already in the playlist by [searching](https://github.com/search?q=repo%3Aiptv-org%2Fiptv+http%3A%2F%2Fexample.com&type=code) the repository.
-- Make sure the link you want to add is stable and works properly. See [Stream Testing](./docs/stream-testing.md).
-- Make sure the link is not [geo-blocked](./docs/geo-blocking.md). If it is, do not forget to mention this in your request.
-- Make sure the link does not lead to a [Xtream Codes](./docs/xtream-codes.md) server. [Why don't you accept links to Xtream Codes servers?](./FAQ.md#why-dont-you-accept-links-to-xtream-codes-servers).
-- Make sure the link is not [tokenized](./docs/tokenized-links.md).
-- Make sure the link leads directly to the broadcast without unnecessary redirects.
+Then verify locally:
 
-If the broadcast only works in certain countries or is periodically interrupted, please indicate this in your request.
+```sh
+zapline playlist lint streams/xx.m3u
+zapline playlist validate streams/xx.m3u
+```
 
-**IMPORTANT:** A request without a valid stream ID or a working stream link will be closed immediately.
+> A request without a valid stream ID or a working link is closed immediately.
 
-### How to fix the stream description?
+### Fix a stream description
 
-Most of the stream description (channel name, feed name, categories, languages, broadcast area, logo) is loaded from [iptv-org/database](https://github.com/iptv-org/database) using the stream ID.
+Most of a stream's description (channel name, feed name, categories, languages, broadcast area, logo) comes from the channel
+database through the stream ID. A wrong description therefore means either the stream has the wrong ID (file an *Edit stream*
+request) or the database entry is wrong (fix it in the database repository).
 
-So there are usually only two reasons for an incorrect description:
+### Report a broken stream
 
-- **The stream has an incorrect ID:** In that case, all you need is to update the stream ID in the playlist using this [form](https://github.com/iptv-org/iptv/issues/new?assignees=&labels=streams%3Aedit&projects=&template=2_streams_edit.yml&title=Edit%3A+). A full list of all supported channels and their corresponding IDs can be found on [iptv-org.github.io](https://iptv-org.github.io/).
-- **Our database contains incorrect channel information:** You can verify this on [iptv-org.github.io](https://iptv-org.github.io/). If this is the case, please refer to: [How to edit a database entry?](https://github.com/iptv-org/database/blob/master/CONTRIBUTING.md#how-to-edit-a-database-entry).
+File a *Report stream* request. Make sure the link is still in the playlists and is truly broken rather than geo-blocked.
+You can check locally with `zapline playlist test streams/xx.m3u`.
 
-Once the changes are approved, the stream description will automatically update across all repositories.
+### Remove a channel
 
-### How to report a broken stream?
+Use the *Copyright claim* form. Only channel owners and their official representatives can request removal.
 
-Fill out this [form](https://github.com/iptv-org/iptv/issues/new?assignees=&labels=streams:remove&projects=&template=3_streams_report.yml&title=Broken%3A+) and as soon as a working replacement appears, we will add it to the playlist or at least remove the non-working one.
+## Project structure
 
-The only thing before publishing your report is to make sure that:
+- `.github/` - workflows, issue templates, discussion templates
+- `.readme/` - `template.md` used to build `PLAYLISTS.md`, plus a preview image
+- `docs/` - documentation
+- `src/zapline/` - the Python package
+- `streams/` - internal playlists
+- `tests/` - pytest suite and fixtures
 
-- The link is still in our playlists. You can verify this by [searching](https://github.com/search?q=repo%3Aiptv-org%2Fiptv+http%3A%2F%2Fexample.com&type=code) the repository.
-- The link is completely broken and is not just [geo-blocked](https://en.wikipedia.org/wiki/Geo-blocking). See [Stream Testing](./docs/stream-testing.md).
+## Code contributions
 
-**IMPORTANT:** An issue without a valid stream link will be closed immediately.
+```sh
+pip install -e ".[dev]"
+python -m pytest -q
+ruff check .
+```
 
-### How to remove my channel from the playlist?
-
-To request the removal of a channel link from the repository, please fill out this [form](https://github.com/iptv-org/iptv/issues/new?assignees=&labels=removal+request&projects=&template=6_copyright-claim.yml&title=Remove%3A+) and wait for the request to be reviewed (this usually takes less than 1 business day). If approved, links to the channel will be immediately removed from the repository.
-
-The channel will also be added to our [blocklist](https://github.com/iptv-org/database/blob/master/data/blocklist.csv) to prevent it from reappearing in our playlists in the future.
-
-**IMPORTANT:** We only accept removal requests from channel owners and their official representatives. All other requests will be closed immediately.
-
-## Project Structure
-
-- `.github/`
-  - `DISCUSSION_TEMPLATE/`: Contains discussion templates for the repository.
-  - `ISSUE_TEMPLATE/`: Contains issue templates for the repository.
-  - `workflows/`: Contains [GitHub Actions](https://docs.github.com/en/actions/quickstart) workflows. See [Workflows](./docs/workflows.md).
-  - `CODE_OF_CONDUCT.md`: Rules you shouldn't break if you don't want to get banned.
-- `.readme/`
-  - `preview.png`: Image displayed in the `README.md`.
-  - `template.md`: Template configuration for `PLAYLISTS.md`.
-- `scripts/`: Contains internal utility scripts used in the repository. See [Scripts](./docs/scripts.md).
-- `streams/`: Contains internal playlists with all streams. See [Playlists](./docs/playlists.md).
-- `tests/`: Contains test suites to validate project scripts.
-- `CONTRIBUTING.md`: The file you are currently reading.
-- `PLAYLISTS.md`: Automatically updated list of available playlists.
-- `README.md`: Project description and documentation overview.
+- Keep the package dependency-free (standard library only).
+- Add a test for every behaviour you change; `tests/fixtures/` holds a tiny database you can extend.
+- Internal playlists must keep **CRLF** line endings and **UTF-8 without BOM**; the tools preserve them for you.

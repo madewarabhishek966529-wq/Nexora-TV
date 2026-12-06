@@ -1,84 +1,120 @@
-# IPTV [![update](https://github.com/iptv-org/iptv/actions/workflows/update.yml/badge.svg)](https://github.com/iptv-org/iptv/actions/workflows/update.yml)
+# Zapline
 
-Collection of publicly available IPTV (Internet Protocol television) channels from all over the world.
+> Curate, validate and publish IPTV playlists - from one tiny Python package with **zero runtime dependencies**.
+
+Zapline is a Python port of the `iptv-org/iptv` toolchain (originally TypeScript/Node.js). It keeps the same
+playlist format and the same workflow - *internal playlists in, public playlists out* - but runs anywhere Python 3.10+ runs.
 
 ## Table of contents
 
-- 🚀 [How to use?](#how-to-use)
-- 📺 [Playlists](#playlists)
-- 🗓 [EPG](#epg)
-- 🗄 [Database](#database)
-- 👨‍💻 [API](#api)
-- 📚 [Resources](#resources)
-- 💬 [Discussions](#discussions)
-- ❓ [FAQ](#faq)
-- 🛠 [Contribution](#contribution)
-- ⚖ [Legal](#legal)
-- © [License](#license)
+- [Quick start](#quick-start)
+- [What it does](#what-it-does)
+- [Commands](#commands)
+- [Project layout](#project-layout)
+- [Configuration](#configuration)
+- [Documentation](#documentation)
+- [Development](#development)
+- [Legal](#legal)
+- [License](#license)
 
+## Quick start
 
-## AstraPlay web interface
-
-A responsive live-TV browser/player UI is included in [`web/`](web/README.md). It loads the public playlist by default and supports custom M3U URLs, search, categories, favourites, English/Hindi labels, and HLS playback. To run it locally, start a static server from the `web/` directory (for example, `python -m http.server 4173`) and open `http://localhost:4173`.
-
-## How to use?
-
-Simply paste the link to one of the playlists into [any video player](https://github.com/iptv-org/awesome-iptv#apps) that supports live streaming and press _Open_.
-
-![VLC Network Panel](https://github.com/iptv-org/iptv/raw/master/.readme/preview.png)
-
-## Playlists
-
-The main playlist containing all channels available in the repository can be found at:
-
-```
-https://iptv-org.github.io/iptv/index.m3u
+```sh
+pip install -e ".[dev]"      # or just: pip install -e .
+zapline api load             # download the channel database to ./temp/data
+zapline playlist validate    # check IDs and links
+zapline playlist generate    # build every public playlist into ./dist
 ```
 
-Links to other playlists can be found in the [PLAYLISTS.md](PLAYLISTS.md) file.
+Without installing you can also run `PYTHONPATH=src python -m zapline ...`.
 
-## EPG
+## What it does
 
-[Electronic Program Guide](https://en.wikipedia.org/wiki/Electronic_program_guide) for most of the channels can be downloaded using utilities published in the [iptv-org/epg](https://github.com/iptv-org/epg) repository.
+| Stage | Command | Result |
+| ----- | ------- | ------ |
+| Fetch data | `zapline api load` | Channel, feed, logo, guide and blocklist JSON in `temp/data/` |
+| Clean up | `zapline playlist format` | Normalised URLs, no duplicates, sorted, missing quality detected |
+| Check syntax | `zapline playlist lint` | Header / `#EXTINF` / title / URL structure errors |
+| Check content | `zapline playlist validate` | Unknown IDs, duplicate URLs, blocklisted channels |
+| Probe links | `zapline playlist test` | Live check of every URL (`--fix` removes dead ones) |
+| Publish | `zapline playlist generate` | `dist/` with categories, countries, languages, regions, cities, ... |
+| Export | `zapline playlist export` | `.api/streams.json` |
+| Docs | `zapline readme update` | `PLAYLISTS.md` with link tables |
+| Automation | `zapline playlist update`, `issue validate`, `discussion validate` | GitHub issue / discussion bots |
 
-## Database
+## Commands
 
-All channel data is taken from the [iptv-org/database](https://github.com/iptv-org/database) repository. If you find any errors please open a new [issue](https://github.com/iptv-org/database/issues) there.
+```text
+zapline api load
+zapline playlist format   [files...] [-p N] [-x PROXY] [-t MS]
+zapline playlist lint     [files...]
+zapline playlist validate [files...] [--log-level error|warning]
+zapline playlist test     [files...] [-p N] [-x PROXY] [-t MS] [--fix]
+zapline playlist generate
+zapline playlist export
+zapline playlist update
+zapline readme update
+zapline issue validate --body TEXT [--labels a,b]
+zapline discussion validate --number N --body TEXT
+```
 
-## API
+Every command returns a non-zero exit code on errors, so they can be used directly in CI.
+Full reference: [docs/cli.md](docs/cli.md).
 
-The API documentation can be found in the [iptv-org/api](https://github.com/iptv-org/api) repository.
+## Project layout
 
-## Resources
+```text
+src/zapline/      the package (see docs/architecture.md)
+streams/          internal playlists, one per country/source
+tests/            pytest suite + fixture database
+docs/             documentation
+.readme/          template used to build PLAYLISTS.md
+.github/          workflows, issue and discussion templates
+```
 
-Links to other useful IPTV-related resources can be found in the [iptv-org/awesome-iptv](https://github.com/iptv-org/awesome-iptv) repository.
+## Configuration
 
-## Discussions
+All paths and URLs can be overridden with environment variables:
 
-If you have a question or idea, welcome to the [Discussions](https://github.com/orgs/iptv-org/discussions).
+| Variable | Default | Purpose |
+| -------- | ------- | ------- |
+| `ZAPLINE_STREAMS_DIR` | `./streams` | Internal playlists |
+| `ZAPLINE_PUBLIC_DIR` | `./dist` | Generated public playlists |
+| `ZAPLINE_DATA_DIR` | `./temp/data` | Downloaded database |
+| `ZAPLINE_LOGS_DIR` | `./temp/logs` | Logs (`generators.log`, `errors.txt`, ...) |
+| `ZAPLINE_API_DIR` | `./.api` | `streams.json` export |
+| `ZAPLINE_README_DIR` | `./.readme` | Markdown template and fragments |
+| `ZAPLINE_API_URL` | `https://iptv-org.github.io/api` | Where the database is downloaded from |
+| `ZAPLINE_BASE_URL` | `https://iptv-org.github.io/iptv` | Public base URL used in `PLAYLISTS.md` |
+| `ZAPLINE_OWNER` / `ZAPLINE_REPO` | `iptv-org` / `iptv` | Repository used by the GitHub bots |
+| `GITHUB_TOKEN` | - | Token for the GitHub bots |
 
-## FAQ
+## Documentation
 
-The answers to the most popular questions can be found in the [FAQ.md](FAQ.md) file.
+- [Architecture](docs/architecture.md)
+- [CLI reference](docs/cli.md)
+- [Channel database](docs/database.md)
+- [Playlists](docs/playlists.md) · [Stream description scheme](docs/stream-description-scheme.md) · [Stream ID](docs/stream-id.md)
+- [Stream testing](docs/stream-testing.md) · [Geo-blocking](docs/geo-blocking.md) · [Tokenized links](docs/tokenized-links.md) · [Xtream Codes](docs/xtream-codes.md)
+- [Workflows](docs/workflows.md)
+- [Development guide](docs/development.md)
+- [Porting notes (TypeScript → Python)](docs/porting-notes.md)
+- [Contributing](CONTRIBUTING.md) · [FAQ](FAQ.md) · [Code of Conduct](CODE_OF_CONDUCT.md)
 
-## Contribution
+## Development
 
-Please make sure to read the [Contributing Guide](CONTRIBUTING.md) before sending an issue or making a pull request.
-
-And thank you to everyone who has already contributed!
-
-### Backers
-
-<a href="https://opencollective.com/iptv-org"><img src="https://opencollective.com/iptv-org/backers.svg?width=890" /></a>
-
-### Contributors
-
-<a href="https://github.com/iptv-org/iptv/graphs/contributors"><img src="https://opencollective.com/iptv-org/contributors.svg?width=890" /></a>
+```sh
+pip install -e ".[dev]"
+python -m pytest -q
+```
 
 ## Legal
 
-No video files are stored in this repository. The repository simply contains user-submitted links to publicly available video stream URLs, which to the best of our knowledge have been intentionally made publicly by the copyright holders. If any links in these playlists infringe on your rights as a copyright holder, they may be removed by opening an [issue](https://github.com/iptv-org/iptv/issues/new?template=6_copyright-claim.yml). However, note that we have **no control** over the destination of the link, and just removing the link from the playlist will not remove its contents from the web. Note that linking does not directly infringe copyright because no copy is made on the site providing the link, and thus this is **not** a valid reason to send a DMCA notice to GitHub. To remove this content from the web, you should contact the web host that's actually hosting the content (**not** GitHub, nor the maintainers of this repository).
+No video files are stored in this repository. It only contains user-submitted links to publicly available stream URLs
+which, to the best of our knowledge, were made public intentionally by the rights holders. If a link infringes your rights,
+open an issue and it will be reviewed. Note that linking is not a copy of the content; to remove content from the web,
+contact the host that actually serves it.
 
 ## License
 
-[![CC0](http://mirrors.creativecommons.org/presskit/buttons/88x31/svg/cc-zero.svg)](LICENSE)
+[CC0 1.0](LICENSE) - public domain dedication, same as the project this was ported from.

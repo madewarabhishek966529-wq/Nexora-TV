@@ -1,29 +1,20 @@
 # Workflows
 
-To automate running the [scripts](./scripts.md), we use [GitHub Actions workflows](https://docs.github.com/en/actions/using-workflows).
+[GitHub Actions](https://docs.github.com/en/actions) workflows in `.github/workflows/` automate the CLI.
 
-Each workflow includes its own set of scripts that can be run either manually or in response to a repository event.
+| Workflow | Trigger | What it runs |
+| -------- | ------- | ------------ |
+| `ci` | push / pull request | `pytest` on Python 3.10 - 3.13 |
+| `check` | pull request touching `streams/` | `api load`, `playlist lint`, `playlist validate --log-level error` on the changed files |
+| `format` | manual | `api load`, `playlist format`, `lint`, `validate`; commits the result |
+| `update` | daily 00:00 UTC / manual | `api load`, `playlist update`, `lint`, `validate`, `generate`, `export`, `readme update`; commits and deploys `dist/` to the `gh-pages` branch |
+| `validate_issue` | issue opened / edited | `issue validate`; comments the errors and sets `check:passed` / `check:failed` |
+| `validate_discussion` | discussion created / edited | `discussion validate` for the *Channel Search* category |
+| `validate_label` | label added | Blocks self-approval of requests |
 
-## check
+## Secrets and permissions
 
-Sequentially runs the `api:load`, `playlist:lint`, and `playlist:validate` scripts whenever a new pull request is opened, blocking the merge if it detects any errors.
-
-## format
-
-Sequentially runs the `api:load`, `playlist:format`, `playlist:lint`, and `playlist:validate` scripts.
-
-## update
-
-Runs every day at 0:00 UTC. It sequentially executes the `api:load`, `playlist:update`, `playlist:lint`, `playlist:validate`, `playlist:generate`, `playlist:export`, and `readme:update` scripts, then automatically deploys the updated files if successful.
-
-## validate_discussion
-
-Runs when an discussion is opened or edited. It checks the requests for errors using `discussion:validate` script and, if any are found, the bot posts them in the comments.
-
-## validate_issue
-
-Runs when an issue is opened or edited. It checks the requests for errors using `issue:validate` script and, if any are found, the bot posts them in the comments.
-
-## validate_label
-
-Triggers when a new label is added to an issue. It checks the label, and if it's incorrect, the bot deletes it and leaves a comment explaining why.
+- `update`, `format` and the validators use a GitHub App token if `APP_ID` and `APP_PRIVATE_KEY` secrets exist, and fall back to `GITHUB_TOKEN`.
+- Public playlists are deployed from `dist/` to the `gh-pages` branch of the same repository.
+- To run workflows locally use [nektos/gh-act](https://github.com/nektos/gh-act), for example
+  `gh act workflow_dispatch -W .github/workflows/update.yml`. Mock events live in `.github/mocks/events/`.

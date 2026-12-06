@@ -2,23 +2,28 @@
 
 ### My favorite channel is not on the playlist.
 
-Start by asking our community for help via [Discussions](https://github.com/orgs/iptv-org/discussions). It is quite possible that someone already has a link to the channel you need and they just haven't added it to our playlist yet.
+Start by asking your community for help (a discussion board or chat). Someone may already have a working link that simply has not been added yet. Keep in mind that not every TV channel is available online.
 
-But keep in mind that not all TV channels are available for viewing online, and in this case there is little we can do about it.
+### Are you planning to include Video On Demand (VOD) in the playlists?
 
-### Are you planning to include a Video On Demand (VOD) to the playlist?
+No. Zapline only deals with live channels.
 
-No.
+### Why is a channel in the database but not in the playlists?
 
-### Why is the channel on the iptv-org.github.io but not in the playlist?
-
-The site is an extensive database of all existing TV channels in the world, and does not represent a list of streams in our possession. Only those of them for which we have working stream links are included in the playlists.
-You may still check [iptv-org.github.io](https://iptv-org.github.io) with the "streams:>0" parameter in the search bar to check all available streams.
+The database is a catalogue of all known TV channels. Only channels that have at least one working stream link appear in the playlists.
 
 ### Can I add a radio broadcast?
 
-Yes, if it is a [visual radio](https://en.wikipedia.org/wiki/Visual_radio) in which a video and audio are shown at the same time.
+Yes, if it is a [visual radio](https://en.wikipedia.org/wiki/Visual_radio) where video and audio are shown at the same time.
 
 ### Why don't you accept links to Xtream Codes servers?
 
-Xtream Codes streams tend to be very unstable, and often links to them fail very quickly, so it's easier for us to initially exclude them from the playlist than to search for expired ones every day.
+Xtream Codes streams tend to be unstable and their links often expire quickly, so it is easier to exclude them from the start than to hunt for expired ones every day. See [Xtream Codes](docs/xtream-codes.md).
+
+### Do I need to install anything besides Python?
+
+No. Zapline has **no third-party runtime dependencies**; it needs Python 3.10 or newer.
+
+### Is this the same as iptv-org/iptv?
+
+It is a Python re-implementation of the tooling around that project's data format. The playlists in `streams/` are the same format, and the channel database is read from the same public JSON API by default. See [Porting notes](docs/porting-notes.md).

@@ -30,4 +30,4 @@ https://example.com/playlist.m3u8
 
 Save the file with `.m3u` extension, then open it in your media player. In most cases, it should work immediately.
 
-To test links that are already in the repository, you can simply run the [playlist:test](./scripts.md#playlisttest) script.
+To test links that are already in the repository, you can simply run the [playlist test](./cli.md#playlist-test) script.
